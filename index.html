@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>رُكن + المطعم — السيستم الموحّد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6ED; --bg2:#F3EAD8; --surface:#FFFFFF; --surface2:#FFF9EF; --line:#E7DCC6; --line2:#D9C9A8;
+  --ink:#2B2118; --ink2:#6B5D4F; --ink3:#9A8A76;
+  --brown:#3E2E20; --brown2:#5C4630; --gold:#B9975B; --gold2:#8C6F3A; --gold-bg:#F7ECD2;
+  --free:#1F8A4C; --free-bg:#E3F3E8; --free-border:#A9D9B8;
+  --occ:#C73E3E; --occ-bg:#FDECEC; --occ-border:#F0B4B4;
+  --res:#D97706; --res-bg:#FEF2DC; --res-border:#F3C97A;
+  --bill:#4F46C8; --bill-bg:#ECEAFF; --bill-border:#B8B2F0;
+  --shadow:0 10px 30px rgba(62,46,32,.10); --shadow-sm:0 2px 10px rgba(62,46,32,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17110C; --bg2:#1F1811; --surface:#241B13; --surface2:#2A2016; --line:#3D2F20; --line2:#52402A;
+    --ink:#F5EDE0; --ink2:#CBB99E; --ink3:#9A866E;
+    --brown:#F5EDE0; --gold-bg:#3A2E1A;
+    --free-bg:#173A26; --free-border:#2E6B45;
+    --occ-bg:#3D1E1E; --occ-border:#7A3434;
+    --res-bg:#3D2E12; --res-border:#8A6414;
+    --bill-bg:#2A2850; --bill-border:#5550A0;
+    --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.font-head{font-family:"Cairo",sans-serif}
+button,input,select{font-family:inherit}
+button,[role="button"]{min-height:44px}
+a{min-height:32px;display:inline-flex;align-items:center}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+
+/* Header */
+.topbar{background:var(--brown);color:#FFF7E8;margin:0 0 0}
+@media (prefers-color-scheme: dark){.topbar{background:#0F0B07;border-bottom:1px solid var(--line)}}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:20px 16px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.brand h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.25}
+.brand h1 span{color:#E9C87A}
+.brand p{margin:4px 0 0;color:#E8DCC4;font-size:15px;max-width:560px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media (prefers-reduced-motion: reduce){.dot{animation:none}}
+
+/* View switch */
+.switchbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:14px 0 10px}
+.switch{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1.5px solid var(--line2);border-radius:999px;padding:5px;box-shadow:var(--shadow-sm);max-width:560px;margin:0 auto}
+.switch button{border:0;background:transparent;border-radius:999px;padding:10px 8px;font-weight:800;font-size:15px;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.switch button.active{background:var(--brown);color:#FFF3D6}
+@media (prefers-color-scheme: dark){.switch button.active{background:var(--gold);color:#1A130A}}
+.switch button:focus-visible,.btn:focus-visible,.tbl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.switch-sub{text-align:center;color:var(--ink2);font-size:13.5px;margin:8px 4px 0}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:760px){.stats{grid-template-columns:repeat(5,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow-sm)}
+.stat .num{font-family:"Cairo";font-size:30px;font-weight:900;line-height:1}
+.stat .lbl{font-size:13px;color:var(--ink2);font-weight:700;margin-top:4px}
+.stat .bar{height:7px;background:var(--bg2);border-radius:99px;margin-top:10px;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.stat.free .num{color:var(--free)} .stat.free .bar i{background:var(--free)}
+.stat.occ .num{color:var(--occ)} .stat.occ .bar i{background:var(--occ)}
+.stat.res .num{color:var(--res)} .stat.res .bar i{background:var(--res)}
+.stat.bill .num{color:var(--bill)} .stat.bill .bar i{background:var(--bill)}
+.stat.total .num{color:var(--brown)}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:6px 0 18px}
+.controls .group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.btn.primary{background:var(--brown);color:#FFF3D6;border-color:var(--brown)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.danger-ghost{color:var(--occ)}
+.btn.sim-on{background:#7C2D12;border-color:#7C2D12;color:#FFE8D6}
+.btn:active{transform:scale(.98)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:12px;height:12px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.lg.free{background:var(--free)} .lg.occ{background:var(--occ)} .lg.res{background:var(--res)} .lg.bill{background:var(--bill)}
+
+/* Venue */
+.venue{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin:0 0 20px;overflow:hidden}
+.venue-head{padding:18px 18px 14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed var(--line2);background:linear-gradient(to left,var(--surface2),var(--surface))}
+.venue-head h2{margin:0;font-size:22px;font-weight:900}
+.venue-head p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.venue-meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.chip.free{background:var(--free-bg);color:var(--free);border-color:var(--free-border)}
+.chip.occ{background:var(--occ-bg);color:var(--occ);border-color:var(--occ-border)}
+.chip.res{background:var(--res-bg);color:var(--res);border-color:var(--res-border)}
+.chip.bill{background:var(--bill-bg);color:var(--bill);border-color:var(--bill-border)}
+.chip.rate{background:var(--gold-bg);color:var(--gold2);border-color:var(--line2)}
+.floor{padding:16px 18px 18px}
+.floor-label{font-size:12.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em;margin:0 0 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid.cafe{grid-template-columns:repeat(5,1fr)} .grid.rest{grid-template-columns:repeat(4,1fr)}}
+.tbl{position:relative;text-align:right;border-radius:16px;padding:12px 12px 10px;cursor:pointer;border:2px solid;background:var(--surface);width:100%;transition:transform .15s, box-shadow .15s}
+.tbl:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.tbl .t-num{font-family:"Cairo";font-size:22px;font-weight:900;line-height:1}
+.tbl .t-seats{font-size:12.5px;color:var(--ink2);font-weight:700;margin-top:2px}
+.tbl .t-status{margin-top:9px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.65)}
+@media (prefers-color-scheme: dark){.tbl .t-status{background:rgba(0,0,0,.25)}}
+.tbl .t-guest{font-size:12px;color:var(--ink2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl .t-since{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.tbl.s-free{background:var(--free-bg);border-color:var(--free-border)} .tbl.s-free .t-status{color:var(--free)}
+.tbl.s-occupied{background:var(--occ-bg);border-color:var(--occ-border)} .tbl.s-occupied .t-status{color:var(--occ)}
+.tbl.s-reserved{background:var(--res-bg);border-color:var(--res-border)} .tbl.s-reserved .t-status{color:var(--res)}
+.tbl.s-billing{background:var(--bill-bg);border-color:var(--bill-border)} .tbl.s-billing .t-status{color:var(--bill)}
+.tbl .shape{position:absolute;top:12px;left:12px;opacity:.9}
+.tbl.flash{animation:flash 1s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(185,151,91,.7)}100%{box-shadow:0 0 0 14px rgba(185,151,91,0)}}
+@media (prefers-reduced-motion: reduce){.tbl.flash{animation:none}.tbl{transition:none}}
+
+/* Customer */
+.cust-hero{display:grid;gap:12px;margin:14px 0 18px}
+@media(min-width:760px){.cust-hero{grid-template-columns:1fr 1fr}}
+.avail-card{border-radius:22px;padding:20px;color:#fff;position:relative;overflow:hidden}
+.avail-card.cafe{background:#3E2E20}
+.avail-card.rest{background:#5C2E1E}
+.avail-card .big{font-family:"Cairo";font-size:52px;font-weight:900;line-height:1}
+.avail-card h3{margin:0 0 2px;font-size:20px}
+.avail-card p{margin:0;opacity:.88;font-size:14px}
+.avail-card .cta{margin-top:14px;background:#fff;color:#2B2118;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer}
+.avail-card .cta:disabled{opacity:.55;cursor:not-allowed}
+.cust-note{background:var(--gold-bg);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+.cust .tbl{cursor:default}
+.cust .tbl.is-free{cursor:pointer}
+.cust .tbl:not(.is-free){opacity:.48;filter:saturate(.4)}
+.cust .tbl.is-free:hover{transform:translateY(-2px)}
+.bookings{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 20px}
+.bookings h3{margin:0 0 10px;font-size:17px}
+.bookings ul{margin:0;padding:0;list-style:none}
+.bookings li{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.bookings li:last-child{border-bottom:0}
+.empty{color:var(--ink3);font-size:14px}
+
+/* Log */
+.log{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.log h3{margin:0 0 4px;font-size:17px}
+.log p.sub{margin:0 0 10px;color:var(--ink2);font-size:13px}
+.log ul{margin:0;padding:0;list-style:none;max-height:260px;overflow:auto}
+.log li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px;align-items:baseline}
+.log li:last-child{border:0}
+.log time{color:var(--ink3);font-size:12px;white-space:nowrap;font-weight:700}
+.log .who{font-weight:800}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(20,12,6,.55);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+@media(min-width:640px){.overlay{align-items:center;padding:16px}}
+.sheet{background:var(--surface);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px;max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
+@media(min-width:640px){.sheet{border-radius:22px}}
+.sheet h3{margin:0;font-size:20px}
+.sheet .sub{color:var(--ink2);font-size:14px;margin:2px 0 14px}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status-btn{border:2px solid;border-radius:14px;padding:14px 10px;font-weight:800;font-size:15px;cursor:pointer;background:var(--surface);text-align:center;min-height:56px}
+.status-btn small{display:block;font-weight:500;font-size:12px;color:var(--ink2);margin-top:2px}
+.status-btn.free{border-color:var(--free-border);background:var(--free-bg);color:var(--free)}
+.status-btn.occupied{border-color:var(--occ-border);background:var(--occ-bg);color:var(--occ)}
+.status-btn.reserved{border-color:var(--res-border);background:var(--res-bg);color:var(--res)}
+.status-btn.billing{border-color:var(--bill-border);background:var(--bill-bg);color:var(--bill)}
+.status-btn.selected{box-shadow:0 0 0 3px var(--gold)}
+.field{margin:0 0 12px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px;border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px;min-height:48px}
+.sheet-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sheet-actions .btn{flex:1;justify-content:center}
+.detail-box{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 14px}
+.detail-box b{color:var(--brown)}
+
+/* Toast */
+.toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%) translateY(20px);background:var(--brown);color:#FFF3D6;padding:12px 20px;border-radius:999px;font-weight:800;font-size:14.5px;z-index:80;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>رُكن <span>+ المطعم</span> — السيستم الموحّد</h1>
+      <p>مكانان جنب بعض، شاشة واحدة: حالة كل ترابيزة في الكافيه والمطعم بتتحدث لحظياً عند المدير والعميل في نفس اللحظة.</p>
+    </div>
+    <div>
+      <span class="live-pill"><span class="dot" aria-hidden="true"></span> تحديث لحظي مفعّل · <span id="clock">—</span></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- View switch -->
+  <div class="switchbar">
+    <div class="switch" role="tablist" aria-label="تبديل المنظور">
+      <button id="tabManager" class="active" role="tab" aria-selected="true" onclick="setView('manager')">👨‍💼 لوحة المدير</button>
+      <button id="tabCustomer" role="tab" aria-selected="false" onclick="setView('customer')">🙋 صفحة العميل</button>
+    </div>
+    <p class="switch-sub" id="viewHint">أنت في لوحة المدير — دوس على أي ترابيزة لتغيير حالتها، وهتشوف التغيير فوراً في صفحة العميل.</p>
+  </div>
+
+  <!-- Overall stats -->
+  <section class="stats" aria-label="إحصائيات إجمالية">
+    <div class="stat total"><div class="num" id="stTotal">22</div><div class="lbl">إجمالي الترابيزات (المكانين)</div><div class="bar"><i style="width:100%;background:var(--gold)"></i></div></div>
+    <div class="stat free"><div class="num" id="stFree">0</div><div class="lbl">فاضية الآن</div><div class="bar"><i id="barFree"></i></div></div>
+    <div class="stat occ"><div class="num" id="stOcc">0</div><div class="lbl">مشغولة</div><div class="bar"><i id="barOcc"></i></div></div>
+    <div class="stat res"><div class="num" id="stRes">0</div><div class="lbl">محجوزة</div><div class="bar"><i id="barRes"></i></div></div>
+    <div class="stat bill"><div class="num" id="stRate">0%</div><div class="lbl">نسبة الإشغال (مشغولة + بتتحاسب)</div><div class="bar"><i id="barRate" style="background:var(--gold)"></i></div></div>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="group">
+      <button class="btn gold" id="simBtn" onclick="toggleSim()">▶ محاكاة حركة حقيقية</button>
+      <button class="btn" onclick="resetDemo()">↺ إعادة تعيين الديمو</button>
+    </div>
+    <div class="legend" aria-label="دليل الألوان">
+      <span><i class="lg free"></i> فاضية</span>
+      <span><i class="lg occ"></i> مشغولة</span>
+      <span><i class="lg res"></i> محجوزة</span>
+      <span><i class="lg bill"></i> بتتحاسب</span>
+    </div>
+  </div>
+
+  <!-- ============ MANAGER VIEW ============ -->
+  <main id="managerView">
+    <section class="venue" aria-label="خريطة ترابيزات الكافيه">
+      <div class="venue-head">
+        <div>
+          <h2>☕ الكافيه — رُكن</h2>
+          <p>الصالة الرئيسية · 10 ترابيزات · دوس على أي ترابيزة لتغيير حالتها</p>
+        </div>
+        <div class="venue-meta" id="cafeMeta"></div>
+      </div>
+      <div class="floor">
+        <p class="floor-label"><span>المدخل ←</span><span>البار / الكاشير →</span></p>
+        <div class="grid cafe" id="cafeGrid"></div>
+      </div>
+    </section>
+
+    <section class="venue" aria-label="خريطة ترابيزات المطعم">
+      <div class="venue-head">
+        <div>
+          <h2>🍽️ المطعم المجاور</h2>
+          <p>صالة المطعم · 12 ترابيزة · نفس السيستم، نفس الشاشة</p>
+        </div>
+        <div class="venue-meta" id="restMeta"></div>
+      </div>
+      <div class="floor">
+        <p class="floor-label"><span>المدخل ←</span><span>المطبخ / الكاشير →</span></p>
+        <div class="grid rest" id="restGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ CUSTOMER VIEW ============ -->
+  <main id="customerView" class="cust hidden">
+    <div class="cust-hero">
+      <div class="avail-card cafe">
+        <h3>☕ كافيه رُكن</h3>
+        <p>ترابيزات فاضية دلوقتي</p>
+        <div class="big" id="custCafeFree">0</div>
+        <p id="custCafeSub">—</p>
+        <button class="cta" id="custCafeBtn" onclick="scrollToMap('cafe')">شوف الترابيزات الفاضية واحجز</button>
+      </div>
+      <div class="avail-card rest">
+        <h3>🍽️ المطعم</h3>
+        <p>ترابيزات فاضية دلوقتي</p>
+        <div class="big" id="custRestFree">0</div>
+        <p id="custRestSub">—</p>
+        <button class="cta" id="custRestBtn" onclick="scrollToMap('rest')">شوف الترابيزات الفاضية واحجز</button>
+      </div>
+    </div>
+
+    <p class="cust-note">💡 <b>جرّب بنفسك:</b> احجز أي ترابيزة فاضية من هنا باسمك، وبعدين ارجع للوحة المدير — هتلاقيها بقت «محجوزة» هناك فوراً. المنظوران شغالين على نفس البيانات بالظبط.</p>
+
+    <section class="venue" id="custCafeSection" aria-label="ترابيزات الكافيه للعميل">
+      <div class="venue-head">
+        <div><h2>☕ الكافيه — اختر ترابيزتك</h2><p>الأخضر بس هو اللي تقدر تحجزه · الباقي مشغول أو محجوز</p></div>
+        <div class="venue-meta" id="custCafeMeta"></div>
+      </div>
+      <div class="floor"><div class="grid cafe" id="custCafeGrid"></div></div>
+    </section>
+
+    <section class="venue" id="custRestSection" aria-label="ترابيزات المطعم للعميل">
+      <div class="venue-head">
+        <div><h2>🍽️ المطعم — اختر ترابيزتك</h2><p>الأخضر بس هو اللي تقدر تحجزه · الباقي مشغول أو محجوز</p></div>
+        <div class="venue-meta" id="custRestMeta"></div>
+      </div>
+      <div class="floor"><div class="grid rest" id="custRestGrid"></div></div>
+    </section>
+
+    <section class="bookings" aria-label="حجوزات العملاء">
+      <h3>📋 حجوزات اتعملت من صفحة العميل</h3>
+      <ul id="bookingList"></ul>
+      <p class="empty" id="bookingEmpty">لسه مفيش حجوزات من العملاء — احجز ترابيزة فاضية من الخريطة اللي فوق وهتظهر هنا وفي لوحة المدير.</p>
+    </section>
+  </main>
+
+  <!-- Activity log -->
+  <section class="log" aria-label="سجل الحركة">
+    <h3>🕘 سجل الحركة اللحظي</h3>
+    <p class="sub">كل تغيير — من المدير أو العميل أو المحاكاة — بيظهر هنا فوراً، وده دليل إن المكانين مربوطين ببعض.</p>
+    <ul id="logList"></ul>
+  </section>
+
+  <footer>ديمو تفاعلي للعرض — «رُكن + المطعم» · الحالة بتتحفظ على نفس الجهاز وبتفضل موجودة لما تفتح الصفحة تاني.</footer>
+</div>
+
+<!-- Manager table editor -->
+<div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <div class="sheet">
+    <h3 id="editorTitle">ترابيزة</h3>
+    <p class="sub" id="editorSub">—</p>
+    <div class="detail-box" id="editorDetail"></div>
+    <div class="status-grid" id="statusGrid">
+      <button class="status-btn free" data-status="free" onclick="pickStatus('free')">🟢 فاضية<small>جاهزة لعميل جديد</small></button>
+      <button class="status-btn occupied" data-status="occupied" onclick="pickStatus('occupied')">🔴 مشغولة<small>في عملاء قاعدين</small></button>
+      <button class="status-btn reserved" data-status="reserved" onclick="pickStatus('reserved')">🟠 محجوزة<small>محجوزة لعميل جاي</small></button>
+      <button class="status-btn billing" data-status="billing" onclick="pickStatus('billing')">🟣 بتتحاسب<small>طلبوا الحساب</small></button>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn" onclick="closeEditor()">إلغاء</button>
+      <button class="btn primary" onclick="saveEditor()">حفظ الحالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Customer booking -->
+<div class="overlay" id="bookOverlay" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <div class="sheet">
+    <h3 id="bookTitle">حجز ترابيزة</h3>
+    <p class="sub" id="bookSub">—</p>
+    <form id="bookForm" onsubmit="return confirmBooking(event)">
+      <div class="field">
+        <label for="guestName">اسمك</label>
+        <input id="guestName" type="text" required maxlength="40" placeholder="مثال: أحمد سامي" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="partySize">عدد الأفراد</label>
+        <select id="partySize"></select>
+      </div>
+      <div class="field">
+        <label for="bookTime">المعاد (اختياري)</label>
+        <select id="bookTime">
+          <option value="الآن">دلوقتي — جاي في الطريق</option>
+          <option value="بعد ٣٠ دقيقة">بعد ٣٠ دقيقة</option>
+          <option value="بعد ساعة">بعد ساعة</option>
+          <option value="النهارده بالليل">النهارده بالليل</option>
+        </select>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn" onclick="closeBooking()">إلغاء</button>
+        <button type="submit" class="btn primary">تأكيد الحجز ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var LS_KEY = 'rukn-unified-demo-v1';
+var STATUSES = {
+  free:     { label:'فاضية',    icon:'🟢' },
+  occupied: { label:'مشغولة',   icon:'🔴' },
+  reserved: { label:'محجوزة',   icon:'🟠' },
+  billing:  { label:'بتتحاسب',  icon:'🟣' }
+};
+var VENUES = {
+  cafe: { name:'الكافيه', full:'كافيه رُكن', seats:[2,2,4,4,4,6,2,4,6,4] },
+  rest: { name:'المطعم',  full:'المطعم المجاور', seats:[4,4,6,6,8,4,2,4,6,8,4,6] }
+};
+/* Initial realistic mix */
+var INITIAL = {
+  cafe: ['occupied','free','reserved','occupied','free','billing','free','occupied','free','occupied'],
+  rest: ['occupied','occupied','free','reserved','occupied','free','billing','free','occupied','reserved','free','occupied']
+};
+var state = null;
+var simTimer = null;
+var editorCtx = null, pickedStatus = null;
+var bookCtx = null;
+var lastFlash = null;
+
+function defaultState(){
+  var s = { tables:{}, log:[], bookings:[] };
+  Object.keys(VENUES).forEach(function(v){
+    s.tables[v] = VENUES[v].seats.map(function(seats,i){
+      var st = INITIAL[v][i];
+      return { seats:seats, status:st, guest:'', party:0, time:'', since:Date.now() - Math.floor(Math.random()*40+5)*60000 };
+    });
+  });
+  // seed a couple of named reservations so the demo doesn't look empty
+  s.tables.cafe[2].guest='حجز: أ. محمود'; s.tables.cafe[2].party=3;
+  s.tables.rest[3].guest='حجز: عيلة حسن'; s.tables.rest[3].party=5;
+  s.tables.rest[9].guest='حجز: أ. سارة'; s.tables.rest[9].party=2;
+  s.log = [{ t:Date.now(), text:'السيستم اشتغل — الكافيه والمطعم مربوطين على نفس قاعدة البيانات', who:'النظام' }];
+  return s;
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ var p = JSON.parse(raw); if(p && p.tables && p.tables.cafe && p.tables.rest) return p; }
+  }catch(e){}
+  return defaultState();
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+function counts(v){
+  var arr = v ? state.tables[v] : state.tables.cafe.concat(state.tables.rest);
+  var c = { total:arr.length, free:0, occupied:0, reserved:0, billing:0 };
+  arr.forEach(function(t){ c[t.status]++; });
+  c.rate = c.total ? Math.round((c.occupied + c.billing) / c.total * 100) : 0;
+  return c;
+}
+function fmtTime(ts){ var d=new Date(ts); var h=d.getHours(), m=d.getMinutes(); var ap = h>=12?'م':'ص'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+ap; }
+function sinceText(ts){
+  var mins = Math.max(1, Math.round((Date.now()-ts)/60000));
+  if(mins < 60) return 'منذ '+mins+' د';
+  return 'منذ '+Math.floor(mins/60)+' س و '+(mins%60)+' د';
+}
+function shapeSVG(seats){
+  // simple table shape: round for 2, square for 4, wide for 6+
+  if(seats<=2) return '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>';
+  if(seats<=4) return '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>';
+  return '<svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="2" y="3" width="26" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>';
+}
+function tableCard(v, i, mode){
+  var t = state.tables[v][i];
+  var st = STATUSES[t.status];
+  var b = document.createElement('button');
+  b.type='button';
+  b.className = 'tbl s-'+t.status + (mode==='customer' && t.status==='free' ? ' is-free':'');
+  if(lastFlash && lastFlash.v===v && lastFlash.i===i) b.classList.add('flash');
+  b.setAttribute('aria-label', VENUES[v].name+' ترابيزة '+(i+1)+' — '+st.label+' — '+t.seats+' أفراد');
+  var guest = '';
+  if(t.status==='reserved' && t.guest) guest = '<div class="t-guest">👤 '+escapeHtml(t.guest)+(t.party?' · '+t.party+' أفراد':'')+'</div>';
+  else if(t.status==='occupied') guest = '<div class="t-guest">قاعدين '+sinceText(t.since)+'</div>';
+  else if(t.status==='billing') guest = '<div class="t-guest">في انتظار الحساب</div>';
+  else guest = '<div class="t-guest">جاهزة للاستقبال</div>';
+  b.innerHTML = '<span class="shape">'+shapeSVG(t.seats)+'</span>'
+    + '<div class="t-num">ترابيزة '+(i+1)+'</div>'
+    + '<div class="t-seats">👥 '+t.seats+' أفراد</div>'
+    + '<span class="t-status">'+st.icon+' '+st.label+'</span>' + guest;
+  if(mode==='manager'){ b.onclick = function(){ openEditor(v,i); }; }
+  else if(t.status==='free'){ b.onclick = function(){ openBooking(v,i); }; }
+  else { b.onclick = function(){ toast('الترابيزة دي '+st.label+' — اختر واحدة خضراء فاضية للحجز'); }; }
+  return b;
+}
+function escapeHtml(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+
+function metaChips(v){
+  var c = counts(v);
+  return '<span class="chip free">فاضية: '+c.free+'</span>'
+    + '<span class="chip occ">مشغولة: '+c.occupied+'</span>'
+    + '<span class="chip res">محجوزة: '+c.reserved+'</span>'
+    + '<span class="chip bill">بتتحاسب: '+c.billing+'</span>'
+    + '<span class="chip rate">الإشغال '+c.rate+'%</span>';
+}
+function render(){
+  // overall stats
+  var all = counts(null);
+  document.getElementById('stTotal').textContent = all.total;
+  document.getElementById('stFree').textContent = all.free;
+  document.getElementById('stOcc').textContent = all.occupied;
+  document.getElementById('stRes').textContent = all.reserved;
+  document.getElementById('stRate').textContent = all.rate + '%';
+  document.getElementById('barFree').style.width = (all.free/all.total*100)+'%';
+  document.getElementById('barOcc').style.width = (all.occupied/all.total*100)+'%';
+  document.getElementById('barRes').style.width = (all.reserved/all.total*100)+'%';
+  document.getElementById('barRate').style.width = all.rate+'%';
+  // manager
+  ['cafe','rest'].forEach(function(v){
+    document.getElementById(v==='cafe'?'cafeMeta':'restMeta').innerHTML = metaChips(v);
+    var grid = document.getElementById(v==='cafe'?'cafeGrid':'restGrid');
+    grid.innerHTML='';
+    state.tables[v].forEach(function(_,i){ grid.appendChild(tableCard(v,i,'manager')); });
+    // customer
+    document.getElementById(v==='cafe'?'custCafeMeta':'custRestMeta').innerHTML = metaChips(v);
+    var cg = document.getElementById(v==='cafe'?'custCafeGrid':'custRestGrid');
+    cg.innerHTML='';
+    state.tables[v].forEach(function(_,i){ cg.appendChild(tableCard(v,i,'customer')); });
+  });
+  // customer hero
+  var cc = counts('cafe'), rc = counts('rest');
+  document.getElementById('custCafeFree').textContent = cc.free;
+  document.getElementById('custRestFree').textContent = rc.free;
+  document.getElementById('custCafeSub').textContent = cc.free>0 ? 'من أصل '+cc.total+' ترابيزات — احجز قبل ما تتملي' : 'مفيش ترابيزات فاضية دلوقتي — جرّب المطعم أو استنى شوية';
+  document.getElementById('custRestSub').textContent = rc.free>0 ? 'من أصل '+rc.total+' ترابيزة — احجز قبل ما تتملي' : 'مفيش ترابيزات فاضية دلوقتي — جرّب الكافيه أو استنى شوية';
+  document.getElementById('custCafeBtn').disabled = cc.free===0;
+  document.getElementById('custRestBtn').disabled = rc.free===0;
+  // bookings
+  var bl = document.getElementById('bookingList'); bl.innerHTML='';
+  document.getElementById('bookingEmpty').style.display = state.bookings.length ? 'none':'block';
+  state.bookings.slice().reverse().forEach(function(bk){
+    var li=document.createElement('li');
+    li.innerHTML = '<span><b>'+escapeHtml(bk.name)+'</b> — '+bk.venueName+'، ترابيزة '+bk.table+' · '+bk.party+' أفراد · '+escapeHtml(bk.time)+'</span><span>'+fmtTime(bk.at)+'</span>';
+    bl.appendChild(li);
+  });
+  // log
+  var lg = document.getElementById('logList'); lg.innerHTML='';
+  state.log.slice(-14).reverse().forEach(function(e){
+    var li=document.createElement('li');
+    li.innerHTML = '<time>'+fmtTime(e.t)+'</time><span><span class="who">'+escapeHtml(e.who)+':</span> '+escapeHtml(e.text)+'</span>';
+    lg.appendChild(li);
+  });
+  save();
+}
+function addLog(who, text){
+  state.log.push({ t:Date.now(), text:text, who:who });
+  if(state.log.length>60) state.log = state.log.slice(-60);
+}
+function toast(msg){
+  var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('show'); }, 3200);
+}
+
+/* Views */
+function setView(v){
+  var mgr = v==='manager';
+  document.getElementById('managerView').classList.toggle('hidden', !mgr);
+  document.getElementById('customerView').classList.toggle('hidden', mgr);
+  document.getElementById('tabManager').classList.toggle('active', mgr);
+  document.getElementById('tabCustomer').classList.toggle('active', !mgr);
+  document.getElementById('tabManager').setAttribute('aria-selected', mgr);
+  document.getElementById('tabCustomer').setAttribute('aria-selected', !mgr);
+  document.getElementById('viewHint').textContent = mgr
+    ? 'أنت في لوحة المدير — دوس على أي ترابيزة لتغيير حالتها، وهتشوف التغيير فوراً في صفحة العميل.'
+    : 'أنت في صفحة العميل — دي نفس الشاشة اللي العميل بيشوفها: المتاح بس اللي بيتحجز، والحجز بيظهر عند المدير فوراً.';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function scrollToMap(v){
+  var el = document.getElementById(v==='cafe'?'custCafeSection':'custRestSection');
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* Manager editor */
+function openEditor(v,i){
+  editorCtx={v:v,i:i}; pickedStatus = state.tables[v][i].status;
+  var t = state.tables[v][i];
+  document.getElementById('editorTitle').textContent = VENUES[v].full+' — ترابيزة '+(i+1);
+  document.getElementById('editorSub').textContent = 'تسع '+t.seats+' أفراد · الحالة الحالية: '+STATUSES[t.status].label;
+  var d = '<b>الحالة:</b> '+STATUSES[t.status].icon+' '+STATUSES[t.status].label+' · '+sinceText(t.since);
+  if(t.guest) d += '<br><b>الحجز:</b> '+escapeHtml(t.guest)+(t.party?' · '+t.party+' أفراد':'')+(t.time?' · '+escapeHtml(t.time):'');
+  document.getElementById('editorDetail').innerHTML = d;
+  document.querySelectorAll('#statusGrid .status-btn').forEach(function(btn){
+    btn.classList.toggle('selected', btn.getAttribute('data-status')===pickedStatus);
+  });
+  document.getElementById('editorOverlay').classList.add('open');
+}
+function pickStatus(s){
+  pickedStatus=s;
+  document.querySelectorAll('#statusGrid .status-btn').forEach(function(btn){
+    btn.classList.toggle('selected', btn.getAttribute('data-status')===s);
+  });
+}
+function closeEditor(){ document.getElementById('editorOverlay').classList.remove('open'); editorCtx=null; }
+function saveEditor(){
+  if(!editorCtx) return;
+  var t = state.tables[editorCtx.v][editorCtx.i];
+  var old = t.status;
+  if(old===pickedStatus){ closeEditor(); return; }
+  t.status = pickedStatus; t.since = Date.now();
+  if(pickedStatus==='free'){ t.guest=''; t.party=0; t.time=''; }
+  if(pickedStatus!=='reserved'){ /* keep guest note only for reserved */ if(pickedStatus!=='occupied'){ t.guest = t.guest && pickedStatus==='billing' ? t.guest : t.guest; } }
+  lastFlash = { v:editorCtx.v, i:editorCtx.i };
+  addLog('المدير', VENUES[editorCtx.v].name+' — ترابيزة '+(editorCtx.i+1)+' بقت «'+STATUSES[pickedStatus].label+'» (كانت «'+STATUSES[old].label+'»)');
+  closeEditor(); render();
+  toast('اتحدثت: '+VENUES[editorCtx.v].name+' ترابيزة '+(lastFlash.i+1)+' → '+STATUSES[pickedStatus].label+' · باينة دلوقتي في صفحة العميل كمان');
+  setTimeout(function(){ lastFlash=null; render(); }, 1200);
+}
+
+/* Customer booking */
+function openBooking(v,i){
+  bookCtx={v:v,i:i};
+  var t = state.tables[v][i];
+  document.getElementById('bookTitle').textContent = 'حجز — '+VENUES[v].full+'، ترابيزة '+(i+1);
+  document.getElementById('bookSub').textContent = 'الترابيزة تسع '+t.seats+' أفراد · الحجز هيظهر عند المدير في نفس اللحظة';
+  var sel = document.getElementById('partySize'); sel.innerHTML='';
+  for(var n=1;n<=t.seats;n++){ var o=document.createElement('option'); o.value=n; o.textContent=n+(n===1?' فرد':n===2?' فردان':' أفراد'); if(n===Math.min(2,t.seats)) o.selected=true; sel.appendChild(o); }
+  document.getElementById('guestName').value='';
+  document.getElementById('bookOverlay').classList.add('open');
+  setTimeout(function(){ document.getElementById('guestName').focus(); }, 80);
+}
+function closeBooking(){ document.getElementById('bookOverlay').classList.remove('open'); bookCtx=null; }
+function confirmBooking(ev){
+  ev.preventDefault();
+  if(!bookCtx) return false;
+  var name = document.getElementById('guestName').value.trim();
+  var party = parseInt(document.getElementById('partySize').value,10);
+  var time = document.getElementById('bookTime').value;
+  if(!name){ toast('اكتب اسمك الأول'); return false; }
+  var t = state.tables[bookCtx.v][bookCtx.i];
+  if(t.status!=='free'){ closeBooking(); toast('للأسف الترابيزة لسه محجوزة من حد تاني دلوقتي'); render(); return false; }
+  t.status='reserved'; t.guest=name; t.party=party; t.time=time; t.since=Date.now();
+  state.bookings.push({ name:name, venueName:VENUES[bookCtx.v].name, table:bookCtx.i+1, party:party, time:time, at:Date.now() });
+  lastFlash = { v:bookCtx.v, i:bookCtx.i };
+  addLog('عميل ('+name+')', 'حجز '+VENUES[bookCtx.v].name+' — ترابيزة '+(bookCtx.i+1)+' · '+party+' أفراد · '+time);
+  var vn = VENUES[bookCtx.v].name, tn = bookCtx.i+1;
+  closeBooking(); render();
+  toast('تمام يا '+name+' ✓ حجزك اتأكد: '+vn+' ترابيزة '+tn+' — ارجع للوحة المدير وهتلاقيها محجوزة هناك');
+  setTimeout(function(){ lastFlash=null; render(); }, 1200);
+  return false;
+}
+
+/* Simulation */
+var SIM_NAMES = ['أ. كريم','أ. منى','عيلة سامح','أ. يوسف','أ. هبة','شباب الجامعة','أ. طارق','عيلة نبيل'];
+function simStep(){
+  var keys = Object.keys(VENUES);
+  var moves = 1 + Math.floor(Math.random()*2); // 1-2 tables per tick
+  for(var k=0;k<moves;k++){
+    var v = keys[Math.floor(Math.random()*keys.length)];
+    var i = Math.floor(Math.random()*state.tables[v].length);
+    var t = state.tables[v][i];
+    var next = null;
+    if(t.status==='free'){ next = Math.random()<0.75 ? 'occupied' : 'reserved'; }
+    else if(t.status==='occupied'){ next = Math.random()<0.6 ? 'billing' : 'occupied'; }
+    else if(t.status==='billing'){ next = 'free'; }
+    else if(t.status==='reserved'){ next = Math.random()<0.7 ? 'occupied' : 'reserved'; }
+    if(!next || next===t.status) continue;
+    var old=t.status;
+    t.status=next; t.since=Date.now();
+    if(next==='reserved'){ t.guest='حجز: '+SIM_NAMES[Math.floor(Math.random()*SIM_NAMES.length)]; t.party=2+Math.floor(Math.random()*3); }
+    if(next==='free'){ t.guest=''; t.party=0; t.time=''; }
+    lastFlash={v:v,i:i};
+    addLog('محاكاة', VENUES[v].name+' — ترابيزة '+(i+1)+' بقت «'+STATUSES[next].label+'» (كانت «'+STATUSES[old].label+'»)');
+  }
+  render();
+  setTimeout(function(){ lastFlash=null; render(); }, 1200);
+}
+function toggleSim(){
+  var btn=document.getElementById('simBtn');
+  if(simTimer){
+    clearInterval(simTimer); simTimer=null;
+    btn.textContent='▶ محاكاة حركة حقيقية'; btn.classList.remove('sim-on');
+    addLog('النظام','اتوقفت محاكاة الحركة'); render();
+    toast('المحاكاة وقفت — الحالات ثابتة دلوقتي');
+  }else{
+    simTimer=setInterval(simStep, 4000);
+    btn.textContent='⏸ إيقاف المحاكاة (شغالة…)'; btn.classList.add('sim-on');
+    addLog('النظام','اشتغلت محاكاة الحركة — الحالات هتتغير لوحدها كل ٤ ثوانٍ'); render();
+    toast('المحاكاة اشتغلت — راقب العدّادات والخرائط وهي بتتحدث لوحدها');
+    simStep();
+  }
+}
+function resetDemo(){
+  state = defaultState();
+  lastFlash=null;
+  addLog('النظام','اتعملت إعادة تعيين للديمو للحالة الابتدائية');
+  render();
+  toast('الديمو رجع للحالة الابتدائية');
+}
+/* close overlays on backdrop click */
+document.querySelectorAll('.overlay').forEach(function(ov){
+  ov.addEventListener('click', function(e){ if(e.target===ov){ ov.classList.remove('open'); } });
+});
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ document.querySelectorAll('.overlay.open').forEach(function(o){o.classList.remove('open');}); } });
+
+/* Clock */
+function tickClock(){ document.getElementById('clock').textContent = fmtTime(Date.now()); }
+setInterval(tickClock, 20000); tickClock();
+
+state = load();
+render();
+</script>
+</body>
+</html>
