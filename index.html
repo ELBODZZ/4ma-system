@@ -50,6 +50,14 @@ a{min-height:32px;display:inline-flex;align-items:center}
 .brand h1 span{color:#E9C87A}
 .brand p{margin:4px 0 0;color:#E8DCC4;font-size:15px;max-width:560px}
 .live-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.header-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.cafe-site-link{background:var(--gold);color:#1A130A;text-decoration:none;font-weight:800;font-size:14.5px;padding:10px 18px;border-radius:999px;border:1px solid #E9C87A;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.cafe-site-link:hover{background:#E9C87A}
+.cafe-site-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.menu-cta{text-align:center;margin:0 0 16px}
+.menu-cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brown);color:#FFF3D6;text-decoration:none;font-weight:800;font-size:15.5px;padding:13px 26px;border-radius:14px;border:1.5px solid var(--brown);min-height:48px;box-shadow:var(--shadow-sm)}
+@media (prefers-color-scheme: dark){.menu-cta a{background:var(--gold);color:#1A130A;border-color:var(--gold)}}
+.menu-cta a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 @media (prefers-reduced-motion: reduce){.dot{animation:none}}
@@ -197,8 +205,9 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
       <h1>رُكن <span>+ المطعم</span> — السيستم الموحّد</h1>
       <p>مكانان جنب بعض، شاشة واحدة: حالة كل ترابيزة في الكافيه والمطعم بتتحدث لحظياً عند المدير والعميل في نفس اللحظة.</p>
     </div>
-    <div>
+    <div class="header-actions">
       <span class="live-pill"><span class="dot" aria-hidden="true"></span> تحديث لحظي مفعّل · <span id="clock">—</span></span>
+      <a class="cafe-site-link" href="https://elbodzz.github.io/alrokn-cafe-demo/">موقع الكافيه</a>
     </div>
   </div>
 </header>
@@ -285,6 +294,10 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
         <p id="custRestSub">—</p>
         <button class="cta" id="custRestBtn" onclick="scrollToMap('rest')">شوف الترابيزات الفاضية واحجز</button>
       </div>
+    </div>
+
+    <div class="menu-cta">
+      <a href="https://elbodzz.github.io/alrokn-cafe-demo/">تصفح منيو الكافيه</a>
     </div>
 
     <p class="cust-note">💡 <b>جرّب بنفسك:</b> احجز أي ترابيزة فاضية من هنا باسمك، وبعدين ارجع للوحة المدير — هتلاقيها بقت «محجوزة» هناك فوراً. المنظوران شغالين على نفس البيانات بالظبط.</p>
