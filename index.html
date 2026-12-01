@@ -150,6 +150,14 @@ body.is-admin .admin-bar{display:flex}
 .tbl.flash{animation:flash 1s}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(185,151,91,.7)}100%{box-shadow:0 0 0 14px rgba(185,151,91,0)}}
 @media (prefers-reduced-motion: reduce){.tbl.flash{animation:none}.tbl{transition:none}}
+/* Quick one-tap cycle (admin) */
+.tbl{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tbl-more{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:11.5px;font-weight:800;background:var(--surface);border:1.5px solid var(--line2);color:var(--ink2);padding:5px 10px;border-radius:999px;cursor:pointer;min-height:30px;line-height:1}
+.tbl-more:hover,.tbl-more:focus-visible{border-color:var(--gold);color:var(--gold2);outline:2px solid var(--gold);outline-offset:1px}
+.tbl-hint{font-size:11px;color:var(--ink3);font-weight:700;margin-top:5px}
+.pos-note{background:var(--gold-bg);border:1.5px dashed var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 18px;font-size:14px;line-height:1.8}
+.pos-note b{font-family:"Cairo"}
+.pos-note span{color:var(--ink2)}
 
 /* Customer */
 .cust-hero{display:grid;gap:12px;margin:14px 0 18px}
@@ -269,11 +277,15 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
 
   <!-- ============ ADMIN VIEW (manager maps) ============ -->
   <main id="managerView" class="admin-only">
+    <div class="pos-note" role="note">
+      <b>⚡ لمسة واحدة تكفي — زي شغل الكاشير بالظبط:</b> دوس على أي ترابيزة فهتنتقل فوراً للخطوة الجاية: فاضية ← مشغولة (فتح طلب) ← بتتحاسب (طلب الحساب) ← فاضية (إغلاق الفاتورة)، من غير ما تفتح لوحة ولا تأكّد كل مرة. ولو عايز حالة خاصة زي «محجوزة»، دوس مطوّلاً على الترابيزة أو اضغط زر «كل الحالات» اللي عليها فهتفتح اللوحة الكاملة بالحالات الأربع.
+      <br><span>في التشغيل الحقيقي، التبديلات دي مربوطة بأفعال الكاشير في الـ POS نفسه (فتح طلب / طلب الحساب / إغلاق فاتورة)، فأول ما الكاشير يعمل أي خطوة من دول، حالة الترابيزة بتتحدث تلقائياً عند الإدارة والعملاء — من غير تعديل يدوي متكرر.</span>
+    </div>
     <section class="venue" aria-label="خريطة ترابيزات كافيه 4MA">
       <div class="venue-head">
         <div>
           <h2>☕ كافيه 4MA</h2>
-          <p>الصالة الرئيسية · 10 ترابيزات · دوس على أي ترابيزة لتغيير حالتها</p>
+          <p>الصالة الرئيسية · 10 ترابيزات · دوسة واحدة = الخطوة الجاية · دوسة مطوّلة أو «كل الحالات» = اللوحة الكاملة</p>
         </div>
         <div class="venue-meta" id="cafeMeta"></div>
       </div>
@@ -287,7 +299,7 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
       <div class="venue-head">
         <div>
           <h2>🍽️ مطعم 4MA</h2>
-          <p>صالة المطعم · 12 ترابيزة · نفس السيستم، نفس الشاشة</p>
+          <p>صالة المطعم · 12 ترابيزة · نفس السيستم، نفس الشاشة · دوسة واحدة = الخطوة الجاية</p>
         </div>
         <div class="venue-meta" id="restMeta"></div>
       </div>
@@ -507,11 +519,39 @@ function tableCard(v, i, mode){
   else if(t.status==='occupied') guest = '<div class="t-guest">قاعدين '+sinceText(t.since)+'</div>';
   else if(t.status==='billing') guest = '<div class="t-guest">في انتظار الحساب</div>';
   else guest = '<div class="t-guest">جاهزة للاستقبال</div>';
+  var extra = '';
+  if(mode==='manager'){
+    extra = '<div><span class="tbl-more" role="button" tabindex="0" aria-label="فتح اللوحة الكاملة لحالات ترابيزة '+(i+1)+'">⚙ كل الحالات</span></div>'
+      + '<div class="tbl-hint">دوسة واحدة: الخطوة الجاية</div>';
+    b.setAttribute('aria-label', VENUES[v].name+' ترابيزة '+(i+1)+' — '+st.label+' — '+t.seats+' أفراد. دوسة واحدة تنقلها للخطوة الجاية، والدوسة المطولة أو زر كل الحالات يفتح اللوحة الكاملة');
+  }
   b.innerHTML = '<span class="shape">'+shapeSVG(t.seats)+'</span>'
     + '<div class="t-num">ترابيزة '+(i+1)+'</div>'
     + '<div class="t-seats">👥 '+t.seats+' أفراد</div>'
-    + '<span class="t-status">'+st.icon+' '+st.label+'</span>' + guest;
-  if(mode==='manager'){ b.onclick = function(){ openEditor(v,i); }; }
+    + '<span class="t-status">'+st.icon+' '+st.label+'</span>' + guest + extra;
+  if(mode==='manager'){
+    var pressTimer = null, longPressed = false;
+    var moreBtn = b.querySelector('.tbl-more');
+    function openFull(ev){ if(ev){ ev.stopPropagation(); ev.preventDefault(); } openEditor(v,i); }
+    if(moreBtn){
+      moreBtn.addEventListener('click', openFull);
+      moreBtn.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ openFull(ev); } });
+      moreBtn.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
+    }
+    b.addEventListener('pointerdown', function(){
+      longPressed = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(function(){ longPressed = true; openEditor(v,i); }, 550);
+    });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(evt){
+      b.addEventListener(evt, function(){ clearTimeout(pressTimer); });
+    });
+    b.addEventListener('contextmenu', function(ev){ ev.preventDefault(); });
+    b.onclick = function(){
+      if(longPressed){ longPressed = false; return; }
+      quickCycle(v,i);
+    };
+  }
   else if(t.status==='free'){ b.onclick = function(){ openBooking(v,i); }; }
   else { b.onclick = function(){ toast('الترابيزة دي '+st.label+' — اختر واحدة خضراء فاضية للحجز'); }; }
   return b;
@@ -636,6 +676,40 @@ function exitAdmin(){
 function scrollToMap(v){
   var el = document.getElementById(v==='cafe'?'custCafeSection':'custRestSection');
   el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* Quick one-tap cycle — mirrors the cashier's real POS actions:
+   free → occupied (open an order) → billing (bill requested) → free (invoice closed).
+   A reserved table's tap means the guests arrived and an order was opened. */
+function quickCycle(v,i){
+  var t = state.tables[v][i];
+  var old = t.status;
+  var tn = i+1, vname = VENUES[v].name;
+  var next, msg, logText;
+  if(old==='free'){
+    next='occupied';
+    msg='اتفتح طلب على ترابيزة '+tn+' في '+vname+' — بقت مشغولة 🔴';
+    logText=vname+' — ترابيزة '+tn+': اتفتح طلب (بقت مشغولة)';
+  }else if(old==='occupied'){
+    next='billing';
+    msg='ترابيزة '+tn+' في '+vname+' طلبت الحساب — بتتحاسب 🟣';
+    logText=vname+' — ترابيزة '+tn+': طلبوا الحساب (بتتحاسب)';
+  }else if(old==='billing'){
+    next='free';
+    msg='اتقفلت فاتورة ترابيزة '+tn+' في '+vname+' وبقت فاضية 🟢';
+    logText=vname+' — ترابيزة '+tn+': اتقفلت الفاتورة وبقت فاضية';
+  }else{ /* reserved */
+    next='occupied';
+    msg='ضيوف ترابيزة '+tn+' في '+vname+' وصلوا واتفتح طلب — بقت مشغولة 🔴';
+    logText=vname+' — ترابيزة '+tn+': الضيوف وصلوا واتفتح طلب (كانت محجوزة)';
+  }
+  t.status = next; t.since = Date.now();
+  if(next==='free'){ t.guest=''; t.party=0; t.time=''; }
+  lastFlash = { v:v, i:i };
+  addLog('الكاشير', logText);
+  render();
+  toast(msg);
+  setTimeout(function(){ lastFlash=null; render(); }, 1200);
 }
 
 /* Manager editor */
