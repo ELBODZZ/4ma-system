@@ -8,30 +8,33 @@
 <title>4MA — السيستم الموحّد</title>
 <script>
 (function(){try{var t=localStorage.getItem('4ma-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+(function(){try{var l=localStorage.getItem('4ma-lang');if(l==='en'){document.documentElement.setAttribute('lang','en');document.documentElement.setAttribute('dir','ltr');}}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --bg:#FBF6ED; --bg2:#F3EAD8; --surface:#FFFFFF; --surface2:#FFF9EF; --line:#E7DCC6; --line2:#D9C9A8;
-  --ink:#2B2118; --ink2:#6B5D4F; --ink3:#9A8A76;
-  --brown:#3E2E20; --brown2:#5C4630; --gold:#B9975B; --gold2:#8C6F3A; --gold-bg:#F7ECD2;
-  --free:#1F8A4C; --free-bg:#E3F3E8; --free-border:#A9D9B8;
-  --occ:#C73E3E; --occ-bg:#FDECEC; --occ-border:#F0B4B4;
-  --res:#D97706; --res-bg:#FEF2DC; --res-border:#F3C97A;
-  --bill:#4F46C8; --bill-bg:#ECEAFF; --bill-border:#B8B2F0;
+  --ink:#2B2118; --ink2:#57493A; --ink3:#6E5F4D;
+  --brown:#3E2E20; --brown2:#5C4630; --gold:#B9975B; --gold2:#7A5E28; --gold-bg:#F7ECD2;
+  --free:#1F8A4C; --free-bg:#E3F3E8; --free-border:#A9D9B8; --free-tx:#0E6B34;
+  --occ:#C73E3E; --occ-bg:#FDECEC; --occ-border:#F0B4B4; --occ-tx:#A82A2A;
+  --res:#D97706; --res-bg:#FEF2DC; --res-border:#F3C97A; --res-tx:#8F5203;
+  --bill:#4F46C8; --bill-bg:#ECEAFF; --bill-border:#B8B2F0; --bill-tx:#372FA3;
   --shadow:0 10px 30px rgba(62,46,32,.10); --shadow-sm:0 2px 10px rgba(62,46,32,.08);
   --radius:18px;
 }
 [data-theme="dark"]{
+    color-scheme:dark;
     --bg:#17110C; --bg2:#1F1811; --surface:#241B13; --surface2:#2A2016; --line:#3D2F20; --line2:#52402A;
-    --ink:#F5EDE0; --ink2:#CBB99E; --ink3:#9A866E;
+    --ink:#F5EDE0; --ink2:#D8C6A8; --ink3:#B39E7E;
     --brown:#F5EDE0; --gold-bg:#3A2E1A; --gold2:#D9B878;
-    --free-bg:#173A26; --free-border:#2E6B45;
-    --occ-bg:#3D1E1E; --occ-border:#7A3434;
-    --res-bg:#3D2E12; --res-border:#8A6414;
-    --bill-bg:#2A2850; --bill-border:#5550A0;
+    --free-bg:#173A26; --free-border:#2E6B45; --free-tx:#6FE3A1;
+    --occ-bg:#3D1E1E; --occ-border:#7A3434; --occ-tx:#FFABAB;
+    --res-bg:#3D2E12; --res-border:#8A6414; --res-tx:#FFCE6B;
+    --bill-bg:#2A2850; --bill-border:#5550A0; --bill-tx:#C0BCFF;
     --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-sm:0 2px 10px rgba(0,0,0,.3);
 }
 *{box-sizing:border-box}
@@ -39,6 +42,7 @@ html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6}
 h1,h2,h3,.font-head{font-family:"Cairo",sans-serif}
 button,input,select{font-family:inherit}
+button{color:inherit}
 button,[role="button"]{min-height:44px}
 a{min-height:32px;display:inline-flex;align-items:center}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
@@ -71,6 +75,13 @@ a{min-height:32px;display:inline-flex;align-items:center}
 [data-theme="dark"] .theme-toggle .ic-sun{display:block}
 [data-theme="dark"] .theme-toggle .ic-moon{display:none}
 .theme-toggle:focus-visible,.admin-btn:focus-visible{outline:3px solid #E9C87A;outline-offset:2px}
+.lang-toggle{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#FFF7E8;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.lang-toggle:focus-visible{outline:3px solid #E9C87A;outline-offset:2px}
+.lang-toggle:hover{border-color:#E9C87A;color:#E9C87A}
+/* English (LTR) public page adjustments */
+[dir="ltr"] .tbl{text-align:left}
+[dir="ltr"] .tbl .shape{left:auto;right:12px}
+[dir="ltr"] .venue-head{background:linear-gradient(to right,var(--surface2),var(--surface))}
 .admin-btn{background:transparent;color:#FFF7E8;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .admin-btn:hover{border-color:#E9C87A;color:#E9C87A}
 .btn:focus-visible,.tbl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -94,10 +105,10 @@ body.is-admin .admin-bar{display:flex}
 .stat .lbl{font-size:13px;color:var(--ink2);font-weight:700;margin-top:4px}
 .stat .bar{height:7px;background:var(--bg2);border-radius:99px;margin-top:10px;overflow:hidden}
 .stat .bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
-.stat.free .num{color:var(--free)} .stat.free .bar i{background:var(--free)}
-.stat.occ .num{color:var(--occ)} .stat.occ .bar i{background:var(--occ)}
-.stat.res .num{color:var(--res)} .stat.res .bar i{background:var(--res)}
-.stat.bill .num{color:var(--bill)} .stat.bill .bar i{background:var(--bill)}
+.stat.free .num{color:var(--free-tx)} .stat.free .bar i{background:var(--free)}
+.stat.occ .num{color:var(--occ-tx)} .stat.occ .bar i{background:var(--occ)}
+.stat.res .num{color:var(--res-tx)} .stat.res .bar i{background:var(--res)}
+.stat.bill .num{color:var(--bill-tx)} .stat.bill .bar i{background:var(--bill)}
 .stat.total .num{color:var(--brown)}
 
 /* Controls */
@@ -106,7 +117,7 @@ body.is-admin .admin-bar{display:flex}
 .btn{border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .btn.primary{background:var(--brown);color:#FFF3D6;border-color:var(--brown)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1A130A}
-.btn.save{background:#C9A24B;border-color:#C9A24B;color:#1A130A}
+.btn.save{background:#C9A24B;border-color:#C9A24B;color:#1A130A;-webkit-text-fill-color:#1A130A;font-weight:900}
 .btn.save:hover{background:#D9B45F;border-color:#D9B45F}
 [data-theme="dark"] .btn.primary{background:var(--gold);border-color:var(--gold);color:#1A130A}
 .btn.danger-ghost{color:var(--occ)}
@@ -124,28 +135,28 @@ body.is-admin .admin-bar{display:flex}
 .venue-head p{margin:2px 0 0;color:var(--ink2);font-size:14px}
 .venue-meta{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
-.chip.free{background:var(--free-bg);color:var(--free);border-color:var(--free-border)}
-.chip.occ{background:var(--occ-bg);color:var(--occ);border-color:var(--occ-border)}
-.chip.res{background:var(--res-bg);color:var(--res);border-color:var(--res-border)}
-.chip.bill{background:var(--bill-bg);color:var(--bill);border-color:var(--bill-border)}
+.chip.free{background:var(--free-bg);color:var(--free-tx);border-color:var(--free-border)}
+.chip.occ{background:var(--occ-bg);color:var(--occ-tx);border-color:var(--occ-border)}
+.chip.res{background:var(--res-bg);color:var(--res-tx);border-color:var(--res-border)}
+.chip.bill{background:var(--bill-bg);color:var(--bill-tx);border-color:var(--bill-border)}
 .chip.rate{background:var(--gold-bg);color:var(--gold2);border-color:var(--line2)}
 .floor{padding:16px 18px 18px}
 .floor-label{font-size:12.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em;margin:0 0 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid.cafe{grid-template-columns:repeat(5,1fr)} .grid.rest{grid-template-columns:repeat(4,1fr)}}
-.tbl{position:relative;text-align:right;border-radius:16px;padding:12px 12px 10px;cursor:pointer;border:2px solid;background:var(--surface);width:100%;transition:transform .15s, box-shadow .15s}
+.tbl{position:relative;text-align:right;border-radius:16px;padding:12px 12px 10px;cursor:pointer;border:2px solid;background:var(--surface);width:100%;transition:transform .15s, box-shadow .15s;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 .tbl:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
-.tbl .t-num{font-family:"Cairo";font-size:22px;font-weight:900;line-height:1}
+.tbl .t-num{font-family:"Cairo";font-size:22px;font-weight:900;line-height:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 .tbl .t-seats{font-size:12.5px;color:var(--ink2);font-weight:700;margin-top:2px}
-.tbl .t-status{margin-top:9px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.65)}
-[data-theme="dark"] .tbl .t-status{background:rgba(0,0,0,.25)}
-.tbl .t-guest{font-size:12px;color:var(--ink2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbl .t-since{font-size:11.5px;color:var(--ink3);margin-top:2px}
-.tbl.s-free{background:var(--free-bg);border-color:var(--free-border)} .tbl.s-free .t-status{color:var(--free)}
-.tbl.s-occupied{background:var(--occ-bg);border-color:var(--occ-border)} .tbl.s-occupied .t-status{color:var(--occ)}
-.tbl.s-reserved{background:var(--res-bg);border-color:var(--res-border)} .tbl.s-reserved .t-status{color:var(--res)}
-.tbl.s-billing{background:var(--bill-bg);border-color:var(--bill-border)} .tbl.s-billing .t-status{color:var(--bill)}
+.tbl .t-status{margin-top:9px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85)}
+[data-theme="dark"] .tbl .t-status{background:rgba(0,0,0,.35)}
+.tbl .t-guest{font-size:12px;color:var(--ink2);font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl .t-since{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.tbl.s-free{background:var(--free-bg);border-color:var(--free-border)} .tbl.s-free .t-status{color:var(--free-tx);-webkit-text-fill-color:var(--free-tx)}
+.tbl.s-occupied{background:var(--occ-bg);border-color:var(--occ-border)} .tbl.s-occupied .t-status{color:var(--occ-tx);-webkit-text-fill-color:var(--occ-tx)}
+.tbl.s-reserved{background:var(--res-bg);border-color:var(--res-border)} .tbl.s-reserved .t-status{color:var(--res-tx);-webkit-text-fill-color:var(--res-tx)}
+.tbl.s-billing{background:var(--bill-bg);border-color:var(--bill-border)} .tbl.s-billing .t-status{color:var(--bill-tx);-webkit-text-fill-color:var(--bill-tx)}
 .tbl .shape{position:absolute;top:12px;left:12px;opacity:.9}
 .tbl.flash{animation:flash 1s}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(185,151,91,.7)}100%{box-shadow:0 0 0 14px rgba(185,151,91,0)}}
@@ -154,7 +165,7 @@ body.is-admin .admin-bar{display:flex}
 .tbl{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .tbl-more{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:11.5px;font-weight:800;background:var(--surface);border:1.5px solid var(--line2);color:var(--ink2);padding:5px 10px;border-radius:999px;cursor:pointer;min-height:30px;line-height:1}
 .tbl-more:hover,.tbl-more:focus-visible{border-color:var(--gold);color:var(--gold2);outline:2px solid var(--gold);outline-offset:1px}
-.tbl-hint{font-size:11px;color:var(--ink3);font-weight:700;margin-top:5px}
+.tbl-hint{font-size:11px;color:var(--ink2);font-weight:700;margin-top:5px}
 .pos-note{background:var(--gold-bg);border:1.5px dashed var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 18px;font-size:14px;line-height:1.8}
 .pos-note b{font-family:"Cairo"}
 .pos-note span{color:var(--ink2)}
@@ -173,7 +184,7 @@ body.is-admin .admin-bar{display:flex}
 .cust-note{background:var(--gold-bg);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 16px}
 .cust .tbl{cursor:default}
 .cust .tbl.is-free{cursor:pointer}
-.cust .tbl:not(.is-free){opacity:.48;filter:saturate(.4)}
+.cust .tbl:not(.is-free){filter:saturate(.85)}
 .cust .tbl.is-free:hover{transform:translateY(-2px)}
 .bookings{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 20px}
 .bookings h3{margin:0 0 10px;font-size:17px}
@@ -203,10 +214,11 @@ body.is-admin .admin-bar{display:flex}
 .status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .status-btn{border:2px solid;border-radius:14px;padding:14px 10px;font-weight:800;font-size:15px;cursor:pointer;background:var(--surface);text-align:center;min-height:56px}
 .status-btn small{display:block;font-weight:500;font-size:12px;color:var(--ink2);margin-top:2px}
-.status-btn.free{border-color:var(--free-border);background:var(--free-bg);color:var(--free)}
-.status-btn.occupied{border-color:var(--occ-border);background:var(--occ-bg);color:var(--occ)}
-.status-btn.reserved{border-color:var(--res-border);background:var(--res-bg);color:var(--res)}
-.status-btn.billing{border-color:var(--bill-border);background:var(--bill-bg);color:var(--bill)}
+.status-btn.free{border-color:var(--free-border);background:var(--free-bg);color:var(--free-tx);-webkit-text-fill-color:var(--free-tx)}
+.status-btn.occupied{border-color:var(--occ-border);background:var(--occ-bg);color:var(--occ-tx);-webkit-text-fill-color:var(--occ-tx)}
+.status-btn.reserved{border-color:var(--res-border);background:var(--res-bg);color:var(--res-tx);-webkit-text-fill-color:var(--res-tx)}
+.status-btn.billing{border-color:var(--bill-border);background:var(--bill-bg);color:var(--bill-tx);-webkit-text-fill-color:var(--bill-tx)}
+.status-btn small{color:var(--ink2);-webkit-text-fill-color:var(--ink2)}
 .status-btn.selected{box-shadow:0 0 0 3px var(--gold)}
 .field{margin:0 0 12px}
 .field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
@@ -228,18 +240,19 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <h1>4MA <span>— السيستم الموحّد</span></h1>
-      <p>كافيه 4MA ومطعم 4MA جنب بعض، شاشة واحدة: شوف حالة كل ترابيزة لحظياً، واعرف المتاح واحجز من هنا.</p>
+      <h1>4MA <span id="brandSpan">— السيستم الموحّد</span></h1>
+      <p id="brandSub">كافيه 4MA ومطعم 4MA جنب بعض، شاشة واحدة: شوف حالة كل ترابيزة لحظياً، واعرف المتاح واحجز من هنا.</p>
     </div>
     <div class="header-actions">
-      <span class="live-pill"><span class="dot" aria-hidden="true"></span> تحديث لحظي مفعّل · <span id="clock">—</span></span>
+      <span class="live-pill"><span class="dot" aria-hidden="true"></span> <span id="liveTxt">تحديث لحظي مفعّل</span> · <span id="clock">—</span></span>
       <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
         <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <span id="themeLabel">الوضع الليلي</span>
       </button>
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="Switch to English"><span aria-hidden="true">🌐</span> <span id="langLabel">English</span></button>
       <button class="admin-btn" id="adminBtn" onclick="onAdminBtn()"><span id="adminBtnLabel">🔒 دخول الإدارة</span></button>
-      <a class="cafe-site-link" href="https://elbodzz.github.io/alrokn-cafe-demo/">موقع الكافيه</a>
+      <a class="cafe-site-link" id="cafeLink" href="https://elbodzz.github.io/alrokn-cafe-demo/">موقع الكافيه</a>
     </div>
   </div>
 </header>
@@ -254,11 +267,11 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
 
   <!-- Overall stats -->
   <section class="stats" aria-label="إحصائيات إجمالية">
-    <div class="stat total"><div class="num" id="stTotal">22</div><div class="lbl">إجمالي الترابيزات (المكانين)</div><div class="bar"><i style="width:100%;background:var(--gold)"></i></div></div>
-    <div class="stat free"><div class="num" id="stFree">0</div><div class="lbl">فاضية الآن</div><div class="bar"><i id="barFree"></i></div></div>
-    <div class="stat occ"><div class="num" id="stOcc">0</div><div class="lbl">مشغولة</div><div class="bar"><i id="barOcc"></i></div></div>
-    <div class="stat res"><div class="num" id="stRes">0</div><div class="lbl">محجوزة</div><div class="bar"><i id="barRes"></i></div></div>
-    <div class="stat bill"><div class="num" id="stRate">0%</div><div class="lbl">نسبة الإشغال (مشغولة + بتتحاسب)</div><div class="bar"><i id="barRate" style="background:var(--gold)"></i></div></div>
+    <div class="stat total"><div class="num" id="stTotal">22</div><div class="lbl" id="stLblTotal">إجمالي الترابيزات (المكانين)</div><div class="bar"><i style="width:100%;background:var(--gold)"></i></div></div>
+    <div class="stat free"><div class="num" id="stFree">0</div><div class="lbl" id="stLblFree">فاضية الآن</div><div class="bar"><i id="barFree"></i></div></div>
+    <div class="stat occ"><div class="num" id="stOcc">0</div><div class="lbl" id="stLblOcc">مشغولة</div><div class="bar"><i id="barOcc"></i></div></div>
+    <div class="stat res"><div class="num" id="stRes">0</div><div class="lbl" id="stLblRes">محجوزة</div><div class="bar"><i id="barRes"></i></div></div>
+    <div class="stat bill"><div class="num" id="stRate">0%</div><div class="lbl" id="stLblRate">نسبة الإشغال (مشغولة + بتتحاسب)</div><div class="bar"><i id="barRate" style="background:var(--gold)"></i></div></div>
   </section>
 
   <!-- Controls (admin only) -->
@@ -314,15 +327,15 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
   <main id="customerView" class="cust">
     <div class="cust-hero">
       <div class="avail-card cafe">
-        <h3>☕ كافيه 4MA</h3>
-        <p>ترابيزات فاضية دلوقتي</p>
+        <h3 id="custCafeTitle">☕ كافيه 4MA</h3>
+        <p id="custCafeFreeLbl">ترابيزات فاضية دلوقتي</p>
         <div class="big" id="custCafeFree">0</div>
         <p id="custCafeSub">—</p>
         <button class="cta" id="custCafeBtn" onclick="scrollToMap('cafe')">شوف الترابيزات الفاضية واحجز</button>
       </div>
       <div class="avail-card rest">
-        <h3>🍽️ مطعم 4MA</h3>
-        <p>ترابيزات فاضية دلوقتي</p>
+        <h3 id="custRestTitle">🍽️ مطعم 4MA</h3>
+        <p id="custRestFreeLbl">ترابيزات فاضية دلوقتي</p>
         <div class="big" id="custRestFree">0</div>
         <p id="custRestSub">—</p>
         <button class="cta" id="custRestBtn" onclick="scrollToMap('rest')">شوف الترابيزات الفاضية واحجز</button>
@@ -330,14 +343,14 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
     </div>
 
     <div class="menu-cta">
-      <a href="https://elbodzz.github.io/alrokn-cafe-demo/">تصفح منيو الكافيه</a>
+      <a id="menuCtaLink" href="https://elbodzz.github.io/alrokn-cafe-demo/">تصفح منيو الكافيه</a>
     </div>
 
-    <p class="cust-note">💡 <b>جرّب بنفسك:</b> احجز أي ترابيزة فاضية من هنا باسمك — الحجز بيظهر فوراً في لوحة الإدارة، لأن الصفحة دي ولوحة الإدارة شغالين على نفس البيانات بالظبط.</p>
+    <p class="cust-note" id="custNote">💡 <b>جرّب بنفسك:</b> احجز أي ترابيزة فاضية من هنا باسمك — الحجز بيظهر فوراً في لوحة الإدارة، لأن الصفحة دي ولوحة الإدارة شغالين على نفس البيانات بالظبط.</p>
 
     <section class="venue" id="custCafeSection" aria-label="ترابيزات كافيه 4MA للعميل">
       <div class="venue-head">
-        <div><h2>☕ كافيه 4MA — اختر ترابيزتك</h2><p>الأخضر بس هو اللي تقدر تحجزه · الباقي مشغول أو محجوز</p></div>
+        <div><h2 id="custCafeHead">☕ كافيه 4MA — اختر ترابيزتك</h2><p id="custCafeHeadSub">الأخضر بس هو اللي تقدر تحجزه · الباقي مشغول أو محجوز</p></div>
         <div class="venue-meta" id="custCafeMeta"></div>
       </div>
       <div class="floor"><div class="grid cafe" id="custCafeGrid"></div></div>
@@ -345,14 +358,14 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
 
     <section class="venue" id="custRestSection" aria-label="ترابيزات مطعم 4MA للعميل">
       <div class="venue-head">
-        <div><h2>🍽️ مطعم 4MA — اختر ترابيزتك</h2><p>الأخضر بس هو اللي تقدر تحجزه · الباقي مشغول أو محجوز</p></div>
+        <div><h2 id="custRestHead">🍽️ مطعم 4MA — اختر ترابيزتك</h2><p id="custRestHeadSub">الأخضر بس هو اللي تقدر تحجزه · الباقي مشغول أو محجوز</p></div>
         <div class="venue-meta" id="custRestMeta"></div>
       </div>
       <div class="floor"><div class="grid rest" id="custRestGrid"></div></div>
     </section>
 
     <section class="bookings" aria-label="حجوزات العملاء">
-      <h3>📋 حجوزات اتعملت من صفحة العميل</h3>
+      <h3 id="bookingsTitle">📋 حجوزات اتعملت من صفحة العميل</h3>
       <ul id="bookingList"></ul>
       <p class="empty" id="bookingEmpty">لسه مفيش حجوزات من العملاء — احجز ترابيزة فاضية من الخريطة اللي فوق وهتظهر هنا وعند الإدارة فوراً.</p>
     </section>
@@ -365,7 +378,7 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
     <ul id="logList"></ul>
   </section>
 
-  <footer>ديمو تفاعلي للعرض — «4MA — السيستم الموحّد» · الحالة بتتحفظ على نفس الجهاز وبتفضل موجودة لما تفتح الصفحة تاني.</footer>
+  <footer id="footTxt">ديمو تفاعلي للعرض — «4MA — السيستم الموحّد» · الحالة بتتحفظ على نفس الجهاز وبتفضل موجودة لما تفتح الصفحة تاني.</footer>
 </div>
 
 <!-- Manager table editor -->
@@ -394,25 +407,25 @@ footer{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0 0}
     <p class="sub" id="bookSub">—</p>
     <form id="bookForm" onsubmit="return confirmBooking(event)">
       <div class="field">
-        <label for="guestName">اسمك</label>
+        <label for="guestName" id="lblGuestName">اسمك</label>
         <input id="guestName" type="text" required maxlength="40" placeholder="مثال: أحمد سامي" autocomplete="name">
       </div>
       <div class="field">
-        <label for="partySize">عدد الأفراد</label>
+        <label for="partySize" id="lblPartySize">عدد الأفراد</label>
         <select id="partySize"></select>
       </div>
       <div class="field">
-        <label for="bookTime">المعاد (اختياري)</label>
+        <label for="bookTime" id="lblBookTime">المعاد (اختياري)</label>
         <select id="bookTime">
-          <option value="الآن">دلوقتي — جاي في الطريق</option>
-          <option value="بعد ٣٠ دقيقة">بعد ٣٠ دقيقة</option>
-          <option value="بعد ساعة">بعد ساعة</option>
-          <option value="النهارده بالليل">النهارده بالليل</option>
+          <option value="الآن" data-ar="دلوقتي — جاي في الطريق" data-en="Now — on my way">دلوقتي — جاي في الطريق</option>
+          <option value="بعد ٣٠ دقيقة" data-ar="بعد ٣٠ دقيقة" data-en="In 30 minutes">بعد ٣٠ دقيقة</option>
+          <option value="بعد ساعة" data-ar="بعد ساعة" data-en="In 1 hour">بعد ساعة</option>
+          <option value="النهارده بالليل" data-ar="النهارده بالليل" data-en="Tonight">النهارده بالليل</option>
         </select>
       </div>
       <div class="sheet-actions">
-        <button type="button" class="btn" onclick="closeBooking()">إلغاء</button>
-        <button type="submit" class="btn primary">تأكيد الحجز ✓</button>
+        <button type="button" class="btn" id="bookCancelBtn" onclick="closeBooking()">إلغاء</button>
+        <button type="submit" class="btn primary" id="bookSubmitBtn">تأكيد الحجز ✓</button>
       </div>
     </form>
   </div>
@@ -449,9 +462,104 @@ var STATUSES = {
   billing:  { label:'بتتحاسب',  icon:'🟣' }
 };
 var VENUES = {
-  cafe: { name:'الكافيه', full:'كافيه 4MA', seats:[2,2,4,4,4,6,2,4,6,4] },
-  rest: { name:'المطعم',  full:'مطعم 4MA', seats:[4,4,6,6,8,4,2,4,6,8,4,6] }
+  cafe: { name:'الكافيه', full:'كافيه 4MA', nameEn:'Café', fullEn:'4MA Café', seats:[2,2,4,4,4,6,2,4,6,4] },
+  rest: { name:'المطعم',  full:'مطعم 4MA', nameEn:'Restaurant', fullEn:'4MA Restaurant', seats:[4,4,6,6,8,4,2,4,6,8,4,6] }
 };
+var STATUSES_EN = { free:'Free', occupied:'Occupied', reserved:'Reserved', billing:'Paying' };
+var TIME_EN = { 'الآن':'Now', 'بعد ٣٠ دقيقة':'In 30 minutes', 'بعد ساعة':'In 1 hour', 'النهارده بالليل':'Tonight' };
+
+/* Language toggle — PUBLIC (customer) page only. Arabic is the default and the
+   choice is saved. The admin dashboard (after the PIN) always stays Arabic/RTL:
+   uiLang() forces Arabic whenever the admin session is active. */
+var LANG_KEY = '4ma-lang';
+var lang = 'ar';
+try{ var savedLang = localStorage.getItem(LANG_KEY); if(savedLang==='en' || savedLang==='ar') lang = savedLang; }catch(e){}
+function uiLang(){ return adminOn ? 'ar' : lang; }
+function isEn(){ return uiLang()==='en'; }
+var STR = {
+  ar:{
+    docTitle:'4MA — السيستم الموحّد',
+    brandSpan:'— السيستم الموحّد',
+    brandSub:'كافيه 4MA ومطعم 4MA جنب بعض، شاشة واحدة: شوف حالة كل ترابيزة لحظياً، واعرف المتاح واحجز من هنا.',
+    liveTxt:'تحديث لحظي مفعّل',
+    cafeLink:'موقع الكافيه',
+    adminIn:'🔒 دخول الإدارة',
+    stTotal:'إجمالي الترابيزات (المكانين)', stFree:'فاضية الآن', stOcc:'مشغولة', stRes:'محجوزة', stRate:'نسبة الإشغال (مشغولة + بتتحاسب)',
+    custCafeTitle:'☕ كافيه 4MA', custRestTitle:'🍽️ مطعم 4MA',
+    freeNow:'ترابيزات فاضية دلوقتي', custBtn:'شوف الترابيزات الفاضية واحجز',
+    menuCta:'تصفح منيو الكافيه',
+    custNote:'💡 <b>جرّب بنفسك:</b> احجز أي ترابيزة فاضية من هنا باسمك — الحجز بيظهر فوراً في لوحة الإدارة، لأن الصفحة دي ولوحة الإدارة شغالين على نفس البيانات بالظبط.',
+    custCafeHead:'☕ كافيه 4MA — اختر ترابيزتك', custRestHead:'🍽️ مطعم 4MA — اختر ترابيزتك',
+    custHeadSub:'الأخضر بس هو اللي تقدر تحجزه · الباقي مشغول أو محجوز',
+    bookingsTitle:'📋 حجوزات اتعملت من صفحة العميل',
+    bookingEmpty:'لسه مفيش حجوزات من العملاء — احجز ترابيزة فاضية من الخريطة اللي فوق وهتظهر هنا وعند الإدارة فوراً.',
+    foot:'ديمو تفاعلي للعرض — «4MA — السيستم الموحّد» · الحالة بتتحفظ على نفس الجهاز وبتفضل موجودة لما تفتح الصفحة تاني.',
+    lblName:'اسمك', namePh:'مثال: أحمد سامي', lblParty:'عدد الأفراد', lblTime:'المعاد (اختياري)',
+    cancel:'إلغاء', confirm:'تأكيد الحجز ✓'
+  },
+  en:{
+    docTitle:'4MA — Unified System',
+    brandSpan:'— Unified System',
+    brandSub:'4MA Café and 4MA Restaurant, side by side on one screen: see every table\u2019s live status, check what\u2019s free and book right here.',
+    liveTxt:'Live updates on',
+    cafeLink:'Café Website',
+    adminIn:'🔒 Admin Login',
+    stTotal:'Total tables (both venues)', stFree:'Free now', stOcc:'Occupied', stRes:'Reserved', stRate:'Occupancy (occupied + paying)',
+    custCafeTitle:'☕ 4MA Café', custRestTitle:'🍽️ 4MA Restaurant',
+    freeNow:'Tables free right now', custBtn:'See free tables & book',
+    menuCta:'Browse the café menu',
+    custNote:'💡 <b>Try it yourself:</b> book any free table here under your name — the booking shows up instantly on the admin dashboard, because this page and the dashboard run on exactly the same data.',
+    custCafeHead:'☕ 4MA Café — Pick your table', custRestHead:'🍽️ 4MA Restaurant — Pick your table',
+    custHeadSub:'Only the green tables can be booked · the rest are occupied or reserved',
+    bookingsTitle:'📋 Bookings made from this page',
+    bookingEmpty:'No customer bookings yet — book a free table from the map above and it will appear here and on the admin dashboard instantly.',
+    foot:'Interactive demo — “4MA — Unified System” · Table status is saved on this device and stays when you reopen the page.',
+    lblName:'Your name', namePh:'e.g. Ahmed Samy', lblParty:'Party size', lblTime:'Time (optional)',
+    cancel:'Cancel', confirm:'Confirm booking ✓'
+  }
+};
+function setTxt(id, txt){ var el=document.getElementById(id); if(el) el.textContent=txt; }
+function applyLang(){
+  var en = isEn();
+  var s = STR[uiLang()];
+  document.documentElement.setAttribute('lang', en ? 'en' : 'ar');
+  document.documentElement.setAttribute('dir', en ? 'ltr' : 'rtl');
+  document.title = s.docTitle;
+  setTxt('brandSpan', s.brandSpan);
+  setTxt('brandSub', s.brandSub);
+  setTxt('liveTxt', s.liveTxt);
+  setTxt('cafeLink', s.cafeLink);
+  setTxt('adminBtnLabel', adminOn ? 'خروج من الإدارة' : s.adminIn);
+  setTxt('langLabel', en ? 'العربية' : 'English');
+  var lt = document.getElementById('langToggle');
+  if(lt) lt.setAttribute('aria-label', en ? 'Switch to Arabic' : 'Switch to English');
+  setTxt('stLblTotal', s.stTotal); setTxt('stLblFree', s.stFree); setTxt('stLblOcc', s.stOcc); setTxt('stLblRes', s.stRes); setTxt('stLblRate', s.stRate);
+  setTxt('custCafeTitle', s.custCafeTitle); setTxt('custRestTitle', s.custRestTitle);
+  setTxt('custCafeFreeLbl', s.freeNow); setTxt('custRestFreeLbl', s.freeNow);
+  setTxt('custCafeBtn', s.custBtn); setTxt('custRestBtn', s.custBtn);
+  setTxt('menuCtaLink', s.menuCta);
+  var note = document.getElementById('custNote'); if(note) note.innerHTML = s.custNote;
+  setTxt('custCafeHead', s.custCafeHead); setTxt('custRestHead', s.custRestHead);
+  setTxt('custCafeHeadSub', s.custHeadSub); setTxt('custRestHeadSub', s.custHeadSub);
+  setTxt('bookingsTitle', s.bookingsTitle);
+  setTxt('bookingEmpty', s.bookingEmpty);
+  setTxt('footTxt', s.foot);
+  setTxt('lblGuestName', s.lblName); setTxt('lblPartySize', s.lblParty); setTxt('lblBookTime', s.lblTime);
+  setTxt('bookCancelBtn', s.cancel); setTxt('bookSubmitBtn', s.confirm);
+  var gn = document.getElementById('guestName'); if(gn) gn.setAttribute('placeholder', s.namePh);
+  document.querySelectorAll('#bookTime option').forEach(function(o){
+    var v = en ? o.getAttribute('data-en') : o.getAttribute('data-ar');
+    if(v) o.textContent = v;
+  });
+  syncThemeBtn();
+  if(state) render();
+}
+function toggleLang(){
+  lang = (lang==='ar') ? 'en' : 'ar';
+  try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  applyLang();
+  toast(lang==='en' ? 'Language switched to English' : 'تم التبديل إلى العربية');
+}
 /* Initial realistic mix */
 var INITIAL = {
   cafe: ['occupied','free','reserved','occupied','free','billing','free','occupied','free','occupied'],
@@ -494,11 +602,16 @@ function counts(v){
   c.rate = c.total ? Math.round((c.occupied + c.billing) / c.total * 100) : 0;
   return c;
 }
-function fmtTime(ts){ var d=new Date(ts); var h=d.getHours(), m=d.getMinutes(); var ap = h>=12?'م':'ص'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+ap; }
+function fmtTime(ts){ var d=new Date(ts); var h=d.getHours(), m=d.getMinutes(); var ap = isEn() ? (h>=12?'PM':'AM') : (h>=12?'م':'ص'); h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+ap; }
 function sinceText(ts){
   var mins = Math.max(1, Math.round((Date.now()-ts)/60000));
   if(mins < 60) return 'منذ '+mins+' د';
   return 'منذ '+Math.floor(mins/60)+' س و '+(mins%60)+' د';
+}
+function sinceEn(ts){
+  var mins = Math.max(1, Math.round((Date.now()-ts)/60000));
+  if(mins < 60) return 'for '+mins+' min';
+  return 'for '+Math.floor(mins/60)+' h '+(mins%60)+' min';
 }
 function shapeSVG(seats){
   // simple table shape: round for 2, square for 4, wide for 6+
@@ -509,13 +622,21 @@ function shapeSVG(seats){
 function tableCard(v, i, mode){
   var t = state.tables[v][i];
   var st = STATUSES[t.status];
+  var en = (mode==='customer' && isEn());
+  var stLabel = en ? STATUSES_EN[t.status] : st.label;
   var b = document.createElement('button');
   b.type='button';
   b.className = 'tbl s-'+t.status + (mode==='customer' && t.status==='free' ? ' is-free':'');
   if(lastFlash && lastFlash.v===v && lastFlash.i===i) b.classList.add('flash');
-  b.setAttribute('aria-label', VENUES[v].name+' ترابيزة '+(i+1)+' — '+st.label+' — '+t.seats+' أفراد');
+  b.setAttribute('aria-label', en ? VENUES[v].nameEn+' Table '+(i+1)+' — '+stLabel+' — '+t.seats+' seats' : VENUES[v].name+' ترابيزة '+(i+1)+' — '+st.label+' — '+t.seats+' أفراد');
   var guest = '';
-  if(t.status==='reserved' && t.guest) guest = '<div class="t-guest">👤 '+escapeHtml(t.guest)+(t.party?' · '+t.party+' أفراد':'')+'</div>';
+  if(en){
+    if(t.status==='reserved' && t.guest) guest = '<div class="t-guest">👤 '+escapeHtml(t.guest)+(t.party?' · '+t.party+' guests':'')+'</div>';
+    else if(t.status==='occupied') guest = '<div class="t-guest">Seated '+sinceEn(t.since)+'</div>';
+    else if(t.status==='billing') guest = '<div class="t-guest">Waiting for the bill</div>';
+    else guest = '<div class="t-guest">Ready for you</div>';
+  }
+  else if(t.status==='reserved' && t.guest) guest = '<div class="t-guest">👤 '+escapeHtml(t.guest)+(t.party?' · '+t.party+' أفراد':'')+'</div>';
   else if(t.status==='occupied') guest = '<div class="t-guest">قاعدين '+sinceText(t.since)+'</div>';
   else if(t.status==='billing') guest = '<div class="t-guest">في انتظار الحساب</div>';
   else guest = '<div class="t-guest">جاهزة للاستقبال</div>';
@@ -526,9 +647,9 @@ function tableCard(v, i, mode){
     b.setAttribute('aria-label', VENUES[v].name+' ترابيزة '+(i+1)+' — '+st.label+' — '+t.seats+' أفراد. دوسة واحدة تنقلها للخطوة الجاية، والدوسة المطولة أو زر كل الحالات يفتح اللوحة الكاملة');
   }
   b.innerHTML = '<span class="shape">'+shapeSVG(t.seats)+'</span>'
-    + '<div class="t-num">ترابيزة '+(i+1)+'</div>'
-    + '<div class="t-seats">👥 '+t.seats+' أفراد</div>'
-    + '<span class="t-status">'+st.icon+' '+st.label+'</span>' + guest + extra;
+    + '<div class="t-num">'+(en ? 'Table '+(i+1) : 'ترابيزة '+(i+1))+'</div>'
+    + '<div class="t-seats">👥 '+t.seats+(en ? ' seats' : ' أفراد')+'</div>'
+    + '<span class="t-status">'+st.icon+' '+stLabel+'</span>' + guest + extra;
   if(mode==='manager'){
     var pressTimer = null, longPressed = false;
     var moreBtn = b.querySelector('.tbl-more');
@@ -553,13 +674,20 @@ function tableCard(v, i, mode){
     };
   }
   else if(t.status==='free'){ b.onclick = function(){ openBooking(v,i); }; }
-  else { b.onclick = function(){ toast('الترابيزة دي '+st.label+' — اختر واحدة خضراء فاضية للحجز'); }; }
+  else { b.onclick = function(){ toast(en ? 'This table is '+STATUSES_EN[t.status]+' — pick a green free table to book' : 'الترابيزة دي '+st.label+' — اختر واحدة خضراء فاضية للحجز'); }; }
   return b;
 }
 function escapeHtml(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
 
-function metaChips(v){
+function metaChips(v, mode){
   var c = counts(v);
+  if(mode==='customer' && isEn()){
+    return '<span class="chip free">Free: '+c.free+'</span>'
+      + '<span class="chip occ">Occupied: '+c.occupied+'</span>'
+      + '<span class="chip res">Reserved: '+c.reserved+'</span>'
+      + '<span class="chip bill">Paying: '+c.billing+'</span>'
+      + '<span class="chip rate">Occupancy '+c.rate+'%</span>';
+  }
   return '<span class="chip free">فاضية: '+c.free+'</span>'
     + '<span class="chip occ">مشغولة: '+c.occupied+'</span>'
     + '<span class="chip res">محجوزة: '+c.reserved+'</span>'
@@ -585,7 +713,7 @@ function render(){
     grid.innerHTML='';
     state.tables[v].forEach(function(_,i){ grid.appendChild(tableCard(v,i,'manager')); });
     // customer
-    document.getElementById(v==='cafe'?'custCafeMeta':'custRestMeta').innerHTML = metaChips(v);
+    document.getElementById(v==='cafe'?'custCafeMeta':'custRestMeta').innerHTML = metaChips(v,'customer');
     var cg = document.getElementById(v==='cafe'?'custCafeGrid':'custRestGrid');
     cg.innerHTML='';
     state.tables[v].forEach(function(_,i){ cg.appendChild(tableCard(v,i,'customer')); });
@@ -594,8 +722,13 @@ function render(){
   var cc = counts('cafe'), rc = counts('rest');
   document.getElementById('custCafeFree').textContent = cc.free;
   document.getElementById('custRestFree').textContent = rc.free;
-  document.getElementById('custCafeSub').textContent = cc.free>0 ? 'من أصل '+cc.total+' ترابيزات — احجز قبل ما تتملي' : 'مفيش ترابيزات فاضية دلوقتي — جرّب المطعم أو استنى شوية';
-  document.getElementById('custRestSub').textContent = rc.free>0 ? 'من أصل '+rc.total+' ترابيزة — احجز قبل ما تتملي' : 'مفيش ترابيزات فاضية دلوقتي — جرّب الكافيه أو استنى شوية';
+  if(isEn()){
+    document.getElementById('custCafeSub').textContent = cc.free>0 ? 'Out of '+cc.total+' tables — book before they fill up' : 'No free tables right now — try the restaurant or check back soon';
+    document.getElementById('custRestSub').textContent = rc.free>0 ? 'Out of '+rc.total+' tables — book before they fill up' : 'No free tables right now — try the café or check back soon';
+  }else{
+    document.getElementById('custCafeSub').textContent = cc.free>0 ? 'من أصل '+cc.total+' ترابيزات — احجز قبل ما تتملي' : 'مفيش ترابيزات فاضية دلوقتي — جرّب المطعم أو استنى شوية';
+    document.getElementById('custRestSub').textContent = rc.free>0 ? 'من أصل '+rc.total+' ترابيزة — احجز قبل ما تتملي' : 'مفيش ترابيزات فاضية دلوقتي — جرّب الكافيه أو استنى شوية';
+  }
   document.getElementById('custCafeBtn').disabled = cc.free===0;
   document.getElementById('custRestBtn').disabled = rc.free===0;
   // bookings
@@ -603,7 +736,13 @@ function render(){
   document.getElementById('bookingEmpty').style.display = state.bookings.length ? 'none':'block';
   state.bookings.slice().reverse().forEach(function(bk){
     var li=document.createElement('li');
-    li.innerHTML = '<span><b>'+escapeHtml(bk.name)+'</b> — '+bk.venueName+'، ترابيزة '+bk.table+' · '+bk.party+' أفراد · '+escapeHtml(bk.time)+'</span><span>'+fmtTime(bk.at)+'</span>';
+    if(isEn()){
+      var vnEn = bk.v ? VENUES[bk.v].nameEn : (bk.venueName==='المطعم' ? 'Restaurant' : 'Café');
+      var tmEn = TIME_EN[bk.time] || bk.time;
+      li.innerHTML = '<span><b>'+escapeHtml(bk.name)+'</b> — '+vnEn+', Table '+bk.table+' · '+bk.party+' guests · '+escapeHtml(tmEn)+'</span><span>'+fmtTime(bk.at)+'</span>';
+    }else{
+      li.innerHTML = '<span><b>'+escapeHtml(bk.name)+'</b> — '+bk.venueName+'، ترابيزة '+bk.table+' · '+bk.party+' أفراد · '+escapeHtml(bk.time)+'</span><span>'+fmtTime(bk.at)+'</span>';
+    }
     bl.appendChild(li);
   });
   // log
@@ -628,7 +767,7 @@ function toast(msg){
 function syncThemeBtn(){
   var dark = document.documentElement.getAttribute('data-theme')==='dark';
   var lbl = document.getElementById('themeLabel');
-  if(lbl) lbl.textContent = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+  if(lbl) lbl.textContent = isEn() ? (dark ? 'Light mode' : 'Dark mode') : (dark ? 'الوضع النهاري' : 'الوضع الليلي');
 }
 function toggleTheme(){
   var cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light';
@@ -662,16 +801,16 @@ function submitPin(ev){
 function enterAdmin(){
   adminOn = true;
   document.body.classList.add('is-admin');
-  document.getElementById('adminBtnLabel').textContent = 'خروج من الإدارة';
+  applyLang(); /* the dashboard is always Arabic/RTL, whatever the public language is */
   window.scrollTo({top:0, behavior:'smooth'});
   toast('أهلاً بيك في لوحة إدارة 4MA — أي تغيير هنا بيظهر فوراً في صفحة العملاء');
 }
 function exitAdmin(){
   adminOn = false;
   document.body.classList.remove('is-admin');
-  document.getElementById('adminBtnLabel').textContent = '🔒 دخول الإدارة';
+  applyLang(); /* back to the customer's saved language */
   window.scrollTo({top:0, behavior:'smooth'});
-  toast('خرجت من لوحة الإدارة — دي صفحة العملاء العامة');
+  toast(isEn() ? 'You left the admin dashboard — this is the public customer page' : 'خرجت من لوحة الإدارة — دي صفحة العملاء العامة');
 }
 function scrollToMap(v){
   var el = document.getElementById(v==='cafe'?'custCafeSection':'custRestSection');
@@ -752,10 +891,15 @@ function saveEditor(){
 function openBooking(v,i){
   bookCtx={v:v,i:i};
   var t = state.tables[v][i];
-  document.getElementById('bookTitle').textContent = 'حجز — '+VENUES[v].full+'، ترابيزة '+(i+1);
-  document.getElementById('bookSub').textContent = 'الترابيزة تسع '+t.seats+' أفراد · الحجز هيظهر عند المدير في نفس اللحظة';
+  if(isEn()){
+    document.getElementById('bookTitle').textContent = 'Booking — '+VENUES[v].fullEn+', Table '+(i+1);
+    document.getElementById('bookSub').textContent = 'This table seats '+t.seats+' · your booking appears on the admin dashboard the same moment';
+  }else{
+    document.getElementById('bookTitle').textContent = 'حجز — '+VENUES[v].full+'، ترابيزة '+(i+1);
+    document.getElementById('bookSub').textContent = 'الترابيزة تسع '+t.seats+' أفراد · الحجز هيظهر عند المدير في نفس اللحظة';
+  }
   var sel = document.getElementById('partySize'); sel.innerHTML='';
-  for(var n=1;n<=t.seats;n++){ var o=document.createElement('option'); o.value=n; o.textContent=n+(n===1?' فرد':n===2?' فردان':' أفراد'); if(n===Math.min(2,t.seats)) o.selected=true; sel.appendChild(o); }
+  for(var n=1;n<=t.seats;n++){ var o=document.createElement('option'); o.value=n; o.textContent = isEn() ? (n+(n===1?' guest':' guests')) : (n+(n===1?' فرد':n===2?' فردان':' أفراد')); if(n===Math.min(2,t.seats)) o.selected=true; sel.appendChild(o); }
   document.getElementById('guestName').value='';
   document.getElementById('bookOverlay').classList.add('open');
   setTimeout(function(){ document.getElementById('guestName').focus(); }, 80);
@@ -767,16 +911,16 @@ function confirmBooking(ev){
   var name = document.getElementById('guestName').value.trim();
   var party = parseInt(document.getElementById('partySize').value,10);
   var time = document.getElementById('bookTime').value;
-  if(!name){ toast('اكتب اسمك الأول'); return false; }
+  if(!name){ toast(isEn() ? 'Please enter your name first' : 'اكتب اسمك الأول'); return false; }
   var t = state.tables[bookCtx.v][bookCtx.i];
-  if(t.status!=='free'){ closeBooking(); toast('للأسف الترابيزة لسه محجوزة من حد تاني دلوقتي'); render(); return false; }
+  if(t.status!=='free'){ closeBooking(); toast(isEn() ? 'Sorry — this table was just booked by someone else' : 'للأسف الترابيزة لسه محجوزة من حد تاني دلوقتي'); render(); return false; }
   t.status='reserved'; t.guest=name; t.party=party; t.time=time; t.since=Date.now();
-  state.bookings.push({ name:name, venueName:VENUES[bookCtx.v].name, table:bookCtx.i+1, party:party, time:time, at:Date.now() });
+  state.bookings.push({ name:name, v:bookCtx.v, venueName:VENUES[bookCtx.v].name, table:bookCtx.i+1, party:party, time:time, at:Date.now() });
   lastFlash = { v:bookCtx.v, i:bookCtx.i };
   addLog('عميل ('+name+')', 'حجز '+VENUES[bookCtx.v].name+' — ترابيزة '+(bookCtx.i+1)+' · '+party+' أفراد · '+time);
-  var vn = VENUES[bookCtx.v].name, tn = bookCtx.i+1;
+  var vn = VENUES[bookCtx.v].name, vnEn = VENUES[bookCtx.v].nameEn, tn = bookCtx.i+1, wasEn = isEn();
   closeBooking(); render();
-  toast('تمام يا '+name+' ✓ حجزك اتأكد: '+vn+' ترابيزة '+tn+' — الحجز ظهر عند الإدارة في نفس اللحظة');
+  toast(wasEn ? 'Done, '+name+' ✓ Your booking is confirmed: '+vnEn+' Table '+tn+' — it already shows on the admin dashboard' : 'تمام يا '+name+' ✓ حجزك اتأكد: '+vn+' ترابيزة '+tn+' — الحجز ظهر عند الإدارة في نفس اللحظة');
   setTimeout(function(){ lastFlash=null; render(); }, 1200);
   return false;
 }
@@ -839,8 +983,7 @@ function tickClock(){ document.getElementById('clock').textContent = fmtTime(Dat
 setInterval(tickClock, 20000); tickClock();
 
 state = load();
-render();
-syncThemeBtn();
+applyLang();
 </script>
 </body>
 </html>
